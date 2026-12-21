@@ -1,0 +1,83 @@
+(function () {
+  var csrf = (document.querySelector('meta[name="csrf"]') || {}).content || '';
+  function post(url, data) {
+    var body = new URLSearchParams(data);
+    return fetch(url, { method: 'POST', headers: { 'X-CSRF-Token': csrf }, body: body }).then(function (r) { return r.json(); });
+  }
+  function toast(msg) {
+    var t = document.getElementById('toast'); if (!t) return;
+    t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, 2200);
+  }
+  // Mobile menu
+  var menu = document.getElementById('mobile-menu');
+  document.querySelectorAll('[data-menu-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () { menu.hidden = !menu.hidden; });
+  });
+  // Add to cart
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('[data-add-to-cart]'); if (btn) {
+      btn.disabled = true;
+      post('/api/cart.php', { action: 'add', product_id: btn.dataset.addToCart, qty: 1 }).then(function (r) {
+        if (r.ok) { document.querySelectorAll('[data-cart-count]').forEach(function (n) { n.textContent = r.count; n.hidden = false; }); toast('Added to cart'); }
+        else toast(r.error || 'Could not add to cart');
+      }).catch(function () { toast('Could not add to cart'); }).finally(function () { btn.disabled = false; });
+    }
+    var w = ev.target.closest('[data-wishlist]'); if (w) {
+      var on = w.classList.toggle('text-light-secondary');
+      toast(on ? 'Saved to wishlist (login needed to keep it)' : 'Removed from wishlist');
+    }
+  });
+  // Listing filters: apply on change, mobile drawer
+  var ff = document.getElementById('filters'), panel = document.getElementById('filter-panel');
+  if (ff) ff.addEventListener('change', function () { ff.submit(); });
+  document.querySelectorAll('[data-filter-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () { var o = panel.classList.toggle('is-open'); document.body.style.overflow = o ? 'hidden' : ''; });
+  });
+  // Checkout: update delivery fee and total when the slot changes; stop double submits
+  var co = document.querySelector('[data-checkout]');
+  if (co) {
+    var money = function (n) { var s = String(Math.round(n)); if (s.length > 3) { s = s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3); } return '₹' + s; };
+    var sub = +co.dataset.subtotal, fee = +co.dataset.fee;
+    var refresh = function () {
+      var pick = co.querySelector('input[name="slot"]:checked').dataset.method === 'pickup', f = pick ? 0 : fee;
+      var fl = document.getElementById('fee-label');
+      fl.textContent = f ? money(f) : 'FREE'; fl.classList.toggle('text-success', !f); fl.classList.toggle('font-semibold', !f);
+      document.getElementById('total-label').textContent = money(sub + f);
+      document.getElementById('btn-total').textContent = money(sub + f);
+    };
+    co.addEventListener('change', function (ev) { if (ev.target.name === 'slot') refresh(); });
+    co.addEventListener('submit', function () { var b = document.getElementById('place-order'); setTimeout(function () { b.disabled = true; }, 0); });
+  }
+  // Hero slider
+  var slides = document.querySelectorAll('.hero-slide'), dots = document.querySelectorAll('[data-hero-dot]'), cur = 0, timer;
+  function show(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach(function (s, n) { s.classList.toggle('is-active', n === cur); });
+    dots.forEach(function (d, n) { d.setAttribute('aria-current', n === cur ? 'true' : 'false'); d.classList.toggle('bg-light-secondary', n === cur); d.classList.toggle('bg-light-outline-variant', n !== cur); });
+  }
+  function auto() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { show(cur + 1); }, 6000); }
+  if (slides.length) {
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { show(n); auto(); }); });
+    show(0); auto();
+  }
+  // Deal countdown to midnight
+  var cd = document.getElementById('deal-countdown');
+  if (cd) {
+    var tick = function () {
+      var now = new Date(), end = new Date(now); end.setHours(24, 0, 0, 0);
+      var s = Math.floor((end - now) / 1000), p = function (n) { return String(n).padStart(2, '0'); };
+      cd.textContent = p(Math.floor(s / 3600)) + ':' + p(Math.floor(s % 3600 / 60)) + ':' + p(s % 60);
+    };
+    tick(); setInterval(tick, 1000);
+  }
+  // Newsletter
+  var nf = document.getElementById('newsletter-form');
+  if (nf) nf.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var msg = document.getElementById('newsletter-msg'), email = nf.email.value.trim();
+    post('/api/newsletter.php', { email: email }).then(function (r) {
+      msg.textContent = r.ok ? 'Thanks! You are subscribed.' : (r.error || 'Enter a valid email address.');
+      if (r.ok) nf.reset();
+    }).catch(function () { msg.textContent = 'Something went wrong. Please try again.'; });
+  });
+})();

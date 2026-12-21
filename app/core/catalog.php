@@ -1,0 +1,96 @@
+<?php
+require_once __DIR__ . '/../config/config.php';
+
+// PDO connection, or null when MySQL is not set up (the site then uses sample data).
+function db(): ?PDO {
+    static $pdo = false;
+    if ($pdo === false) {
+        try {
+            $pdo = new PDO('mysql:host=' . cfg('DB_HOST', '127.0.0.1') . ';dbname=' . cfg('DB_NAME', 'manntraders') . ';charset=utf8mb4',
+                cfg('DB_USER', 'root'), cfg('DB_PASS', ''),
+                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_TIMEOUT => 2]);
+        } catch (Throwable $e) { $pdo = null; }
+    }
+    return $pdo;
+}
+
+function sample(): array { static $d; return $d ??= json_decode(file_get_contents(__DIR__ . '/../data/sample_data.json'), true); }
+
+function catalog_categories(): array {
+    if ($pdo = db()) {
+        try { return $pdo->query("SELECT name, slug, icon FROM categories WHERE is_active=1 AND parent_id IS NULL ORDER BY sort_order")->fetchAll(); } catch (Throwable $e) {}
+    }
+    return array_map(fn($c) => ['name' => $c['name'], 'slug' => $c['slug'], 'icon' => $c['icon']], sample()['categories']);
+}
+
+function catalog_products(): array {
+    if ($pdo = db()) {
+        try {
+            $sql = "SELECT p.id, p.slug, p.name, b.name AS brand, p.model_number AS model, c.name AS category, c.slug AS category_slug,
+                           p.mrp, p.selling_price AS price, p.rating_avg AS rating, p.rating_count AS reviews, p.sales_count AS sales,
+                           p.is_featured AS featured, DATE(p.created_at) AS created_at,
+                           (SELECT image_path FROM product_images i WHERE i.product_id=p.id ORDER BY is_primary DESC, sort_order LIMIT 1) AS image
+                    FROM products p JOIN brands b ON b.id=p.brand_id JOIN categories c ON c.id=p.category_id
+                    WHERE p.is_active=1 AND p.stock_qty > 0";
+            $rows = $pdo->query($sql)->fetchAll();
+            if ($rows) {
+                $map = [];
+                $a = $pdo->query("SELECT pfv.product_id, fa.name AS attr, fv.label FROM product_filter_values pfv
+                                  JOIN filter_values fv ON fv.id=pfv.filter_value_id JOIN filter_attributes fa ON fa.id=fv.attribute_id")->fetchAll();
+                foreach ($a as $r) $map[$r['product_id']][$r['attr']][] = $r['label'];
+                foreach ($rows as &$r) { $r['attrs'] = $map[$r['id']] ?? []; $r['brand_slug'] = slugify($r['brand']); } unset($r);
+                return $rows;
+            }
+        } catch (Throwable $e) {}
+    }
+    return array_map(function ($p) { $p['brand_slug'] = slugify($p['brand']); return $p; }, sample()['products']);
+}
+
+function catalog_testimonials(): array {
+    if ($pdo = db()) {
+        try {
+            $rows = $pdo->query("SELECT customer_name AS name, city, message, rating FROM testimonials WHERE is_active=1 LIMIT 6")->fetchAll();
+            if ($rows) return $rows;
+        } catch (Throwable $e) {}
+    }
+    return sample()['testimonials'];
+}
+
+function find_product(int $id): ?array {
+    foreach (catalog_products() as $p) if ((int)$p['id'] === $id) return $p;
+    return null;
+}
+
+// Pick $n products sorted by $cmp, skipping ids already shown in an earlier section.
+function pick(array $products, callable $cmp, int $n, array &$used): array {
+    usort($products, $cmp);
+    $out = [];
+    foreach ($products as $p) {
+        if (in_array($p['id'], $used, true)) continue;
+        $out[] = $p; $used[] = $p['id'];
+        if (count($out) === $n) break;
+    }
+    return $out;
+}
+
+function slugify(string $s): string { return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($s)), '-'); }
+
+// Filter groups for a category: [['name'=>..., 'slug'=>..., 'values'=>[labels]], ...]
+function catalog_filter_defs(string $catSlug): array {
+    if ($pdo = db()) {
+        try {
+            $st = $pdo->prepare("SELECT fa.id, fa.name, fa.slug, fv.label FROM filter_attributes fa
+                                 JOIN categories c ON c.id=fa.category_id
+                                 LEFT JOIN filter_values fv ON fv.attribute_id=fa.id
+                                 WHERE c.slug=? ORDER BY fa.sort_order, fv.sort_order");
+            $st->execute([$catSlug]);
+            $out = [];
+            foreach ($st->fetchAll() as $r) {
+                $out[$r['id']] ??= ['name' => $r['name'], 'slug' => $r['slug'], 'values' => []];
+                if ($r['label'] !== null) $out[$r['id']]['values'][] = $r['label'];
+            }
+            return array_values($out);
+        } catch (Throwable $e) {}
+    }
+    return sample()['filters'][$catSlug] ?? [];
+}

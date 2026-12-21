@@ -1,0 +1,17 @@
+<?php
+require_once __DIR__ . '/../../app/core/helpers.php';
+require_once __DIR__ . '/../../app/core/catalog.php';
+session_boot();
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_out(['ok' => false, 'error' => 'POST only'], 405);
+if (!csrf_check($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) json_out(['ok' => false, 'error' => 'Session expired. Refresh the page.'], 403);
+
+$action = $_POST['action'] ?? 'add';
+$id  = filter_var($_POST['product_id'] ?? null, FILTER_VALIDATE_INT);
+$qty = max(1, min(10, (int)($_POST['qty'] ?? 1)));
+if ($action === 'remove' && $id) { unset($_SESSION['cart'][$id]); json_out(['ok' => true, 'count' => cart_count()]); }
+if (!$id || !find_product($id)) json_out(['ok' => false, 'error' => 'Product not available'], 404);
+if ($action === 'set') { $_SESSION['cart'][$id] = $qty; json_out(['ok' => true, 'count' => cart_count()]); }
+
+// Only product id and quantity are stored. Prices are always re-read from the catalog at checkout.
+$_SESSION['cart'][$id] = min(10, ($_SESSION['cart'][$id] ?? 0) + $qty);
+json_out(['ok' => true, 'count' => cart_count()]);

@@ -1,0 +1,578 @@
+{
+ "categories": [
+  {
+   "slug": "air-conditioners",
+   "key": "ac",
+   "name": "Air Conditioners",
+   "icon": "ac_unit"
+  },
+  {
+   "slug": "refrigerators",
+   "key": "refrigerator",
+   "name": "Refrigerators",
+   "icon": "kitchen"
+  },
+  {
+   "slug": "led-tvs",
+   "key": "led-tv",
+   "name": "LED TVs",
+   "icon": "tv"
+  },
+  {
+   "slug": "microwave-ovens",
+   "key": "microwave",
+   "name": "Microwave Ovens",
+   "icon": "microwave"
+  },
+  {
+   "slug": "gas-stoves-cooktops",
+   "key": "cooktop",
+   "name": "Gas Stoves & Cooktops",
+   "icon": "local_fire_department"
+  },
+  {
+   "slug": "home-kitchen-appliances",
+   "key": "other",
+   "name": "Home & Kitchen Appliances",
+   "icon": "blender"
+  }
+ ],
+ "products": [
+  {
+   "id": 1,
+   "slug": "voltas-1-5-ton-5-star-inverter-split-ac-copper",
+   "name": "Voltas 1.5 Ton 5 Star Inverter Split AC (Copper)",
+   "brand": "Voltas",
+   "model": "VLT-AC-001",
+   "category": "Air Conditioners",
+   "category_slug": "air-conditioners",
+   "mrp": 49990,
+   "price": 35990,
+   "rating": 4.6,
+   "reviews": 148,
+   "sales": 820,
+   "created_at": "2026-11-10",
+   "featured": 0,
+   "image": "assets/img/ac.png",
+   "attrs": {
+    "Capacity / Size": [
+     "1.5 Ton (Medium Room)"
+    ],
+    "Energy Rating": [
+     "5 Star BEE Rating"
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "slug": "daikin-1-5-ton-5-star-dew-clean-inverter-ac",
+   "name": "Daikin 1.5 Ton 5 Star Dew Clean Inverter AC",
+   "brand": "Daikin",
+   "model": "DKN-AC-002",
+   "category": "Air Conditioners",
+   "category_slug": "air-conditioners",
+   "mrp": 54400,
+   "price": 43490,
+   "rating": 4.7,
+   "reviews": 210,
+   "sales": 610,
+   "created_at": "2026-10-11",
+   "featured": 1,
+   "image": "assets/img/ac.png",
+   "attrs": {
+    "Capacity / Size": [
+     "1.5 Ton (Medium Room)"
+    ],
+    "Energy Rating": [
+     "5 Star BEE Rating"
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "slug": "lg-1-5-ton-5-star-ai-dual-inverter-split-ac",
+   "name": "LG 1.5 Ton 5 Star AI Dual Inverter Split AC",
+   "brand": "LG",
+   "model": "LG-AC-003",
+   "category": "Air Conditioners",
+   "category_slug": "air-conditioners",
+   "mrp": 61990,
+   "price": 41990,
+   "rating": 4.6,
+   "reviews": 324,
+   "sales": 1480,
+   "created_at": "2026-11-25",
+   "featured": 0,
+   "image": "assets/img/ac.png",
+   "attrs": {
+    "Capacity / Size": [
+     "1.5 Ton (Medium Room)"
+    ],
+    "Energy Rating": [
+     "5 Star BEE Rating"
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "slug": "voltas-1-5-ton-3-star-4-in-1-adjustable-split-ac",
+   "name": "Voltas 1.5 Ton 3 Star 4-in-1 Adjustable Split AC",
+   "brand": "Voltas",
+   "model": "VLT-AC-004",
+   "category": "Air Conditioners",
+   "category_slug": "air-conditioners",
+   "mrp": 42500,
+   "price": 31490,
+   "rating": 4.4,
+   "reviews": 98,
+   "sales": 390,
+   "created_at": "2026-09-21",
+   "featured": 0,
+   "image": "assets/img/ac.png",
+   "attrs": {
+    "Capacity / Size": [
+     "1.5 Ton (Medium Room)"
+    ],
+    "Energy Rating": [
+     "3 Star BEE Rating"
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "slug": "samsung-1-5-ton-5-star-windfree-wi-fi-split-ac",
+   "name": "Samsung 1.5 Ton 5 Star WindFree Wi-Fi Split AC",
+   "brand": "Samsung",
+   "model": "SMS-AC-005",
+   "category": "Air Conditioners",
+   "category_slug": "air-conditioners",
+   "mrp": 54990,
+   "price": 42990,
+   "rating": 4.5,
+   "reviews": 142,
+   "sales": 450,
+   "created_at": "2026-12-08",
+   "featured": 1,
+   "image": "assets/img/ac.png",
+   "attrs": {
+    "Capacity / Size": [
+     "1.5 Ton (Medium Room)"
+    ],
+    "Energy Rating": [
+     "5 Star BEE Rating"
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "slug": "daikin-1-5-ton-3-star-pm-2-5-filter-split-ac",
+   "name": "Daikin 1.5 Ton 3 Star PM 2.5 Filter Split AC",
+   "brand": "Daikin",
+   "model": "DKN-AC-006",
+   "category": "Air Conditioners",
+   "category_slug": "air-conditioners",
+   "mrp": 46200,
+   "price": 36990,
+   "rating": 4.6,
+   "reviews": 189,
+   "sales": 700,
+   "created_at": "2026-10-21",
+   "featured": 0,
+   "image": "assets/img/ac.png",
+   "attrs": {
+    "Capacity / Size": [
+     "1.5 Ton (Medium Room)"
+    ],
+    "Energy Rating": [
+     "3 Star BEE Rating"
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "slug": "samsung-253-l-frost-free-double-door-refrigerator",
+   "name": "Samsung 253 L Frost Free Double Door Refrigerator",
+   "brand": "Samsung",
+   "model": "SMS-FR-007",
+   "category": "Refrigerators",
+   "category_slug": "refrigerators",
+   "mrp": 33990,
+   "price": 26490,
+   "rating": 4.5,
+   "reviews": 512,
+   "sales": 1320,
+   "created_at": "2026-12-02",
+   "featured": 1,
+   "image": null,
+   "attrs": {
+    "Capacity": [
+     "201 to 300 L"
+    ],
+    "Type": [
+     "Double Door"
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "slug": "lg-242-l-3-star-smart-inverter-double-door-refrigerator",
+   "name": "LG 242 L 3 Star Smart Inverter Double Door Refrigerator",
+   "brand": "LG",
+   "model": "LG-FR-008",
+   "category": "Refrigerators",
+   "category_slug": "refrigerators",
+   "mrp": 31990,
+   "price": 25990,
+   "rating": 4.4,
+   "reviews": 430,
+   "sales": 980,
+   "created_at": "2026-11-05",
+   "featured": 0,
+   "image": null,
+   "attrs": {
+    "Capacity": [
+     "201 to 300 L"
+    ],
+    "Type": [
+     "Double Door"
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "slug": "whirlpool-192-l-2-star-direct-cool-single-door-refrigerator",
+   "name": "Whirlpool 192 L 2 Star Direct Cool Single Door Refrigerator",
+   "brand": "Whirlpool",
+   "model": "WPL-FR-009",
+   "category": "Refrigerators",
+   "category_slug": "refrigerators",
+   "mrp": 18990,
+   "price": 14490,
+   "rating": 4.2,
+   "reviews": 260,
+   "sales": 1150,
+   "created_at": "2026-08-22",
+   "featured": 0,
+   "image": null,
+   "attrs": {
+    "Capacity": [
+     "Up to 200 L"
+    ],
+    "Type": [
+     "Single Door"
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "slug": "sony-bravia-43-inch-4k-ultra-hd-smart-google-led-tv",
+   "name": "Sony Bravia 43 inch 4K Ultra HD Smart Google LED TV",
+   "brand": "Sony",
+   "model": "SNY-TV-010",
+   "category": "LED TVs",
+   "category_slug": "led-tvs",
+   "mrp": 59900,
+   "price": 42990,
+   "rating": 4.7,
+   "reviews": 640,
+   "sales": 540,
+   "created_at": "2026-12-12",
+   "featured": 1,
+   "image": null,
+   "attrs": {
+    "Screen Size": [
+     "43 inch"
+    ],
+    "Resolution": [
+     "4K Ultra HD"
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "slug": "lg-32-inch-hd-ready-smart-webos-led-tv",
+   "name": "LG 32 inch HD Ready Smart WebOS LED TV",
+   "brand": "LG",
+   "model": "LG-TV-011",
+   "category": "LED TVs",
+   "category_slug": "led-tvs",
+   "mrp": 21990,
+   "price": 14990,
+   "rating": 4.3,
+   "reviews": 880,
+   "sales": 1760,
+   "created_at": "2026-11-15",
+   "featured": 0,
+   "image": null,
+   "attrs": {
+    "Screen Size": [
+     "32 inch"
+    ],
+    "Resolution": [
+     "HD Ready"
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "slug": "samsung-50-inch-crystal-4k-vision-pro-smart-led-tv",
+   "name": "Samsung 50 inch Crystal 4K Vision Pro Smart LED TV",
+   "brand": "Samsung",
+   "model": "SMS-TV-012",
+   "category": "LED TVs",
+   "category_slug": "led-tvs",
+   "mrp": 57900,
+   "price": 38990,
+   "rating": 4.5,
+   "reviews": 365,
+   "sales": 630,
+   "created_at": "2026-12-15",
+   "featured": 0,
+   "image": null,
+   "attrs": {
+    "Screen Size": [
+     "50 inch"
+    ],
+    "Resolution": [
+     "4K Ultra HD"
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "slug": "ifb-30-l-convection-microwave-oven-with-starter-kit",
+   "name": "IFB 30 L Convection Microwave Oven with Starter Kit",
+   "brand": "IFB",
+   "model": "IFB-MW-013",
+   "category": "Microwave Ovens",
+   "category_slug": "microwave-ovens",
+   "mrp": 17490,
+   "price": 13990,
+   "rating": 4.4,
+   "reviews": 300,
+   "sales": 720,
+   "created_at": "2026-10-29",
+   "featured": 0,
+   "image": null,
+   "attrs": {
+    "Type": [
+     "Convection"
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "slug": "samsung-23-l-solo-microwave-oven",
+   "name": "Samsung 23 L Solo Microwave Oven",
+   "brand": "Samsung",
+   "model": "SMS-MW-014",
+   "category": "Microwave Ovens",
+   "category_slug": "microwave-ovens",
+   "mrp": 8990,
+   "price": 6990,
+   "rating": 4.3,
+   "reviews": 410,
+   "sales": 980,
+   "created_at": "2026-07-23",
+   "featured": 0,
+   "image": null,
+   "attrs": {
+    "Type": [
+     "Solo"
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "slug": "prestige-4-burner-toughened-glass-gas-cooktop",
+   "name": "Prestige 4 Burner Toughened Glass Gas Cooktop",
+   "brand": "Prestige",
+   "model": "PRS-GC-015",
+   "category": "Gas Stoves & Cooktops",
+   "category_slug": "gas-stoves-cooktops",
+   "mrp": 11995,
+   "price": 7490,
+   "rating": 4.3,
+   "reviews": 720,
+   "sales": 1240,
+   "created_at": "2026-11-20",
+   "featured": 1,
+   "image": null,
+   "attrs": {
+    "Burners": [
+     "4 Burner"
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "slug": "elica-3-burner-auto-ignition-glass-gas-stove",
+   "name": "Elica 3 Burner Auto Ignition Glass Gas Stove",
+   "brand": "Elica",
+   "model": "ELC-GC-016",
+   "category": "Gas Stoves & Cooktops",
+   "category_slug": "gas-stoves-cooktops",
+   "mrp": 12990,
+   "price": 8990,
+   "rating": 4.2,
+   "reviews": 155,
+   "sales": 340,
+   "created_at": "2026-10-06",
+   "featured": 0,
+   "image": null,
+   "attrs": {
+    "Burners": [
+     "3 Burner"
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "slug": "carrier-1-ton-3-star-inverter-split-ac",
+   "name": "Carrier 1 Ton 3 Star Inverter Split AC",
+   "brand": "Carrier",
+   "model": "CRR-AC-017",
+   "category": "Air Conditioners",
+   "category_slug": "air-conditioners",
+   "mrp": 38990,
+   "price": 27490,
+   "rating": 4.3,
+   "reviews": 76,
+   "sales": 210,
+   "created_at": "2026-11-30",
+   "featured": 0,
+   "image": "assets/img/ac.png",
+   "attrs": {
+    "Capacity / Size": [
+     "1.0 Ton (Small Room)"
+    ],
+    "Energy Rating": [
+     "3 Star BEE Rating"
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "slug": "blue-star-2-ton-5-star-inverter-split-ac",
+   "name": "Blue Star 2 Ton 5 Star Inverter Split AC",
+   "brand": "Blue Star",
+   "model": "BLS-AC-018",
+   "category": "Air Conditioners",
+   "category_slug": "air-conditioners",
+   "mrp": 72990,
+   "price": 54990,
+   "rating": 4.5,
+   "reviews": 64,
+   "sales": 150,
+   "created_at": "2026-11-17",
+   "featured": 0,
+   "image": "assets/img/ac.png",
+   "attrs": {
+    "Capacity / Size": [
+     "2.0 Ton (Large Hall)"
+    ],
+    "Energy Rating": [
+     "5 Star BEE Rating"
+    ]
+   }
+  }
+ ],
+ "testimonials": [
+  {
+   "name": "Harpreet Kaur",
+   "city": "Moga",
+   "message": "Bought a 1.5 ton inverter AC. Delivery and installation were done the very next day, and the price matched the shop.",
+   "rating": 5
+  },
+  {
+   "name": "Rajinder Singh",
+   "city": "Ludhiana",
+   "message": "Good pricing on our new refrigerator and clear help with the brand warranty paperwork.",
+   "rating": 5
+  },
+  {
+   "name": "Anita Sharma",
+   "city": "Bathinda",
+   "message": "Ordered a TV online and paid on delivery. The packing was careful and the staff explained everything.",
+   "rating": 4
+  }
+ ],
+ "filters": {
+  "air-conditioners": [
+   {
+    "name": "Capacity / Size",
+    "slug": "capacity",
+    "values": [
+     "1.0 Ton (Small Room)",
+     "1.5 Ton (Medium Room)",
+     "2.0 Ton (Large Hall)"
+    ]
+   },
+   {
+    "name": "Energy Rating",
+    "slug": "energy-rating",
+    "values": [
+     "5 Star BEE Rating",
+     "3 Star BEE Rating"
+    ]
+   }
+  ],
+  "refrigerators": [
+   {
+    "name": "Capacity",
+    "slug": "fridge-capacity",
+    "values": [
+     "Up to 200 L",
+     "201 to 300 L"
+    ]
+   },
+   {
+    "name": "Type",
+    "slug": "fridge-type",
+    "values": [
+     "Single Door",
+     "Double Door"
+    ]
+   }
+  ],
+  "led-tvs": [
+   {
+    "name": "Screen Size",
+    "slug": "screen-size",
+    "values": [
+     "32 inch",
+     "43 inch",
+     "50 inch"
+    ]
+   },
+   {
+    "name": "Resolution",
+    "slug": "resolution",
+    "values": [
+     "HD Ready",
+     "4K Ultra HD"
+    ]
+   }
+  ],
+  "microwave-ovens": [
+   {
+    "name": "Type",
+    "slug": "microwave-type",
+    "values": [
+     "Solo",
+     "Convection"
+    ]
+   }
+  ],
+  "gas-stoves-cooktops": [
+   {
+    "name": "Burners",
+    "slug": "burners",
+    "values": [
+     "3 Burner",
+     "4 Burner"
+    ]
+   }
+  ]
+ }
+}
