@@ -1,0 +1,5 @@
+.env
+.DS_Store
+vendor/
+public/uploads/*
+!public/uploads/.gitkeep
